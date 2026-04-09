@@ -130,6 +130,6 @@ def delete_all_history():
     except Exception as e:
         return jsonify({'message': f'Error clearing history: {str(e)}'}), 500
 
-if __name__ == '__main__':
-    init_db()
-    app.run(host='127.0.0.1', port=5002, debug=True)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
